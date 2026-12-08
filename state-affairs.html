@@ -1069,15 +1069,118 @@
 <!-- New projects go at the TOP of this track as new .carousel-slide figures. -->
 <section class="carousel" aria-label="Selected work — image gallery">
   <div class="carousel-tabs" role="group" aria-label="Jump to project">
-    <button class="carousel-tab" type="button" data-start="0" data-end="3">AI Chat</button>
-    <button class="carousel-tab" type="button" data-start="4" data-end="5">Momentum Score</button>
-    <button class="carousel-tab" type="button" data-start="6" data-end="10">Keyword Alerts</button>
+    <button class="carousel-tab" type="button" data-start="0" data-end="4">Scheduled Tasks</button>
+    <button class="carousel-tab" type="button" data-start="5" data-end="7">Workflows</button>
+    <button class="carousel-tab" type="button" data-start="8" data-end="9">Article Audio</button>
+    <button class="carousel-tab" type="button" data-start="10" data-end="13">AI Chat</button>
+    <button class="carousel-tab" type="button" data-start="14" data-end="15">Momentum Score</button>
+    <button class="carousel-tab" type="button" data-start="16" data-end="20">Keyword Alerts</button>
   </div>
   <div class="carousel-track" id="carousel-track" tabindex="0">
 
     <figure class="carousel-slide">
       <div class="carousel-media">
-        <img src="images/state-affairs/artifacts-chat-with-documents.png" alt="AI Chat panel beside keyword search results; user uploaded a Medicaid position DOCX and the agent returns a downloadable report applied across their CA tracking list." loading="eager">
+        <img src="images/state-affairs/scheduled-tasks-ask.webp" alt="AI Chat home with a request typed in: watch for any state that copies California's AI companion chatbot law and say how it differs." loading="eager">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">AI Chat · Scheduled tasks</span>
+        <span class="carousel-cap-title">Questions people re-ran by hand every week can now run on a schedule</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/scheduled-tasks-running.webp" alt="AI Chat working through the request with a step list (searching, finding tools, tracing the language, looking up bill details) and a spinner on the chat in the sidebar." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">AI Chat · Scheduled tasks</span>
+        <span class="carousel-cap-title">Runs show their steps, and the sidebar shows status: running, needs input, unread, done</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/scheduled-tasks-confirm.webp" alt="After the user asks to make the answer a scheduled task, AI Chat confirms it runs every Monday at 8:00 AM PST and posts to the SB 243 copycat chatbot bills thread, which now appears under Scheduled tasks in the sidebar." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">AI Chat · Scheduled tasks</span>
+        <span class="carousel-cap-title">Set up in conversation: AI Chat names the task and restates what runs and when</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/scheduled-tasks-run.webp" alt="A weekly run inside the scheduled task's thread, listing new or moved bills compared against California SB 243 with a provision table." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">AI Chat · Scheduled tasks</span>
+        <span class="carousel-cap-title">Each run posts to the task's own thread, so results build up in one place</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/scheduled-tasks-menu.png" alt="Scheduled task menu with Run now, Edit with Chat, Pause task, View details and Delete task." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">AI Chat · Scheduled tasks</span>
+        <span class="carousel-cap-title">Run now, edit with chat, pause, or delete</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/workflows-list.webp" alt="Workflows list with published and draft workflows, on/off toggles, edit and history links." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">Workflows</span>
+        <span class="carousel-cap-title">Automations for repetitive bill work, like routing or emailing when a field changes</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/workflows-trigger.webp" alt="Workflow editor canvas with a trigger card (Custom field value updated, only if status is Sent to VP) connected to a Send an email action, and the trigger settings panel." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">Workflows</span>
+        <span class="carousel-cap-title">Triggers and actions only; conditions live on the step instead of a separate filter</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/workflows-email.webp" alt="Send an email action settings beside a live email preview for MA H4405 showing the bill's status stages and an Open Analysis button." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">Workflows</span>
+        <span class="carousel-cap-title">The email action previews the message as you build it</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/audio-listen.webp" alt="News article with a play button and run time at the top, above the key points." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">Article audio</span>
+        <span class="carousel-cap-title">A listen button at the top of each article</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/audio-mini-player.png" alt="Mini player showing the playing article title, time left, speed, expand and close controls." loading="lazy">
+      </div>
+      <figcaption class="carousel-cap">
+        <span class="carousel-cap-project">Article audio</span>
+        <span class="carousel-cap-title">A mini player stays with you as the feed scrolls into the next story</span>
+      </figcaption>
+    </figure>
+
+    <figure class="carousel-slide">
+      <div class="carousel-media">
+        <img src="images/state-affairs/artifacts-chat-with-documents.png" alt="AI Chat panel beside keyword search results; user uploaded a Medicaid position DOCX and the agent returns a downloadable report applied across their CA tracking list." loading="lazy">
       </div>
       <figcaption class="carousel-cap">
         <span class="carousel-cap-project">AI Chat · Artifacts</span>
@@ -1188,7 +1291,7 @@
   </div>
   <div class="carousel-ui">
     <button class="carousel-btn" type="button" data-dir="-1" aria-label="Previous image">←</button>
-    <span class="carousel-count" id="carousel-count">01 / 11</span>
+    <span class="carousel-count" id="carousel-count">01 / 21</span>
     <button class="carousel-btn" type="button" data-dir="1" aria-label="Next image">→</button>
   </div>
 </section>

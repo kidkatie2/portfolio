@@ -241,12 +241,16 @@
   /* ---------- Dealer Navigator ---------- */
   .status { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; vertical-align: middle; margin-left: 10px; position: relative; top: -2px; }
   .status.shipped { background: var(--accent); color: var(--bg); }
-  .status.future { border: 1px solid var(--rule-strong); color: var(--ink-2); }
   .pain { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; letter-spacing: 0.02em; }
   .pain strong { color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; margin-right: 6px; }
   .grid img, .media img { background: #fff; }
   .crops { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 780px; }
   .crops img { border-radius: 12px; }
+  .live-frame { position: relative; width: 100%; aspect-ratio: 1440 / 930; overflow: hidden; border: 1px solid var(--rule-strong); border-radius: 12px; background: #fff; transition: box-shadow .2s, border-color .2s; }
+  .live-frame:hover { border-color: var(--accent); box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+  .live-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+  .live-fallback { display: none !important; }
+  @media (max-width: 760px) { .live-frame { display: none; } .live-fallback { display: block !important; } .live-hint { display: none; } }
   .dn-note { font-size: 12px; color: var(--ink-3); margin-top: 14px; }
   @media (max-width: 760px) { .crops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
 </style>
@@ -298,7 +302,11 @@
       <p>The original flow: customer info, one in-stock vehicle, one application, one lender's approvals and rates, then finalize. The redesign sends one application to every lender the dealer picks and lines up the offers.</p>
     </div>
     <figure class="media"><img src="images/dealer-navigator/f1-before.png" alt="The original flow: four columns for customer, vehicle, application and results, with three loan options from one lender." loading="lazy"><figcaption><strong>Before</strong>One customer, one vehicle, one lender.</figcaption></figure>
-    <figure class="media"><img src="images/dealer-navigator/f1-offers.png" alt="Offers for Jordan Ellis: cards from Santander, Capital One and Chase with monthly payment, APR and term, and Ally still pending." loading="lazy"><figcaption><strong>After</strong>Every lender's offer side by side.</figcaption></figure>
+    <figure class="media live">
+      <div class="live-frame"><iframe src="dealer-navigator-prototype/#offers" title="Interactive offers screen from the Dealer Navigator prototype" loading="lazy" tabindex="0"></iframe></div>
+      <img class="live-fallback" src="images/dealer-navigator/f1-offers.png" alt="Offers for Jordan Ellis: cards from Santander, Capital One and Chase with monthly payment, APR and term, and Ally still pending." loading="lazy">
+      <figcaption><strong>After</strong>Every lender's offer side by side.<span class="live-hint"> Live: try Payment scenario, Sort by or Select offer.</span></figcaption>
+    </figure>
     <div class="grid crops">
       <figure><img src="images/dealer-navigator/f1-send-ready.png" alt="Send to lenders panel with Capital One, Chase, Ally and Santander checked." loading="lazy"><figcaption><strong>1 · Send</strong>Pick lenders.</figcaption></figure>
       <figure><img src="images/dealer-navigator/f1-send-live.png" alt="The same panel after sending: three lenders Viewed, Santander Sent." loading="lazy"><figcaption><strong>2 · Live</strong>Status per lender.</figcaption></figure>
@@ -313,7 +321,7 @@
   <section class="g-section">
     <div class="g-section-head">
       <span class="g-section-num">02</span>
-      <h2>Prequal <span class="accent">carries into</span> the application<span class="status future">Future state</span></h2>
+      <h2>Prequal <span class="accent">carries into</span> the application</h2>
     </div>
     <div class="g-body">
       <p class="pain"><strong>Pain point</strong>A customer who prequalified online started over in person.</p>
@@ -328,7 +336,7 @@
   <section class="g-section">
     <div class="g-section-head">
       <span class="g-section-num">03</span>
-      <h2>Lender <span class="accent">program</span> tracking<span class="status future">Future state</span></h2>
+      <h2>Lender <span class="accent">program</span> tracking</h2>
     </div>
     <div class="g-body">
       <p class="pain"><strong>Pain point</strong>Dealers couldn't see how many deals they'd sent each lender, which decides their program status and perks.</p>
@@ -342,6 +350,25 @@
   </section>
 </div>
 
+<script>
+  (function(){
+    function fit(){
+      document.querySelectorAll('.live-frame').forEach(function(f){
+        var i=f.querySelector('iframe'), k=f.clientWidth/1440, h=930;
+        try { h=Math.max(930, i.contentDocument.documentElement.scrollHeight); } catch(e){}
+        i.style.height=h+'px'; i.style.transform='scale('+k+')';
+        f.style.aspectRatio='auto'; f.style.height=Math.ceil(h*k)+'px';
+      });
+    }
+    document.querySelectorAll('.live-frame iframe').forEach(function(i){
+      i.addEventListener('load', function(){
+        fit();
+        try { new ResizeObserver(fit).observe(i.contentDocument.body); } catch(e){}
+      });
+    });
+    addEventListener('resize', fit); fit();
+  })();
+</script>
 <footer>
   <div class="footer-inner">
     <div class="footer-meta">

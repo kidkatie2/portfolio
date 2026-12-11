@@ -251,6 +251,7 @@
   .live-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
   .live-fallback { display: none !important; }
   @media (max-width: 760px) { .live-frame { display: none; } .live-fallback { display: block !important; } .live-hint { display: none; } }
+  @media (max-width: 760px) { :root[data-theme="dark"] .live-fallback.th-light, :root:not([data-theme="dark"]) .live-fallback.th-dark { display: none !important; } }
   .dn-note { font-size: 12px; color: var(--ink-3); margin-top: 14px; }
   @media (max-width: 760px) { .crops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
 </style>
@@ -280,6 +281,7 @@
   <h1><span class="accent">Dealer Navigator</span> — multi-lender auto financing.</h1>
   <p class="case-lead">The tool dealership salespeople use to apply for car loans. I led the research and the redesign, from a single-lender form to a multi-lender platform and CRM.</p>
   <p class="dn-note">Screens are a reimagined recreation, not the originals. Lender names are real; all other names, rates and data are illustrative.</p>
+  <a class="g-btn g-btn-primary hero-cta" href="dealer-navigator-prototype/" target="_blank" rel="noopener">Look around the prototype →</a>
 </section>
 
 <div class="g-wrap">
@@ -301,20 +303,20 @@
       <p class="pain"><strong>Pain point</strong>The tool sent each application to one lender.</p>
       <p>The original flow: customer info, one in-stock vehicle, one application, one lender's approvals and rates, then finalize. The redesign sends one application to every lender the dealer picks and lines up the offers.</p>
     </div>
-    <figure class="media"><img src="images/dealer-navigator/f1-before.png" alt="The original flow: four columns for customer, vehicle, application and results, with three loan options from one lender." loading="lazy"><figcaption><strong>Before</strong>One customer, one vehicle, one lender.</figcaption></figure>
+    <figure class="media"><img src="images/dealer-navigator/f1-before.webp" alt="The original flow: four columns for customer, vehicle, application and results, with three loan options from one lender." loading="lazy"><figcaption><strong>Before</strong>One customer, one vehicle, one lender.</figcaption></figure>
     <figure class="media live">
       <div class="live-frame"><iframe src="dealer-navigator-prototype/#offers" title="Interactive offers screen from the Dealer Navigator prototype" loading="lazy" tabindex="0"></iframe></div>
-      <img class="live-fallback" src="images/dealer-navigator/f1-offers.png" alt="Offers for Jordan Ellis: cards from Santander, Capital One and Chase with monthly payment, APR and term, and Ally still pending." loading="lazy">
+      <img class="live-fallback th-light" src="images/dealer-navigator/f1-offers-light.webp" alt="Offers for Jordan Ellis: cards from Santander, Capital One and Chase with monthly payment, APR and term, and Ally still pending." loading="lazy"><img class="live-fallback th-dark" src="images/dealer-navigator/f1-offers-dark.webp" alt="Offers for Jordan Ellis: cards from Santander, Capital One and Chase with monthly payment, APR and term, and Ally still pending." loading="lazy">
       <figcaption><strong>After</strong>Every lender's offer side by side.<span class="live-hint"> Live: try Payment scenario, Sort by or Select offer.</span></figcaption>
     </figure>
     <div class="grid crops">
-      <figure><img src="images/dealer-navigator/f1-send-ready.png" alt="Send to lenders panel with Capital One, Chase, Ally and Santander checked." loading="lazy"><figcaption><strong>1 · Send</strong>Pick lenders.</figcaption></figure>
-      <figure><img src="images/dealer-navigator/f1-send-live.png" alt="The same panel after sending: three lenders Viewed, Santander Sent." loading="lazy"><figcaption><strong>2 · Live</strong>Status per lender.</figcaption></figure>
-      <figure><img src="images/dealer-navigator/f1-send-replies.png" alt="Three lenders show Offer and Santander shows Pending." loading="lazy"><figcaption><strong>3 · Replies</strong>Offers come in.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f1-send-ready-light.webp" alt="Send to lenders panel with Capital One, Chase, Ally and Santander checked." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f1-send-ready-dark.webp" alt="Send to lenders panel with Capital One, Chase, Ally and Santander checked." loading="lazy"><figcaption><strong>1 · Send</strong>Pick lenders.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f1-send-live-light.webp" alt="The same panel after sending: three lenders Viewed, Santander Sent." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f1-send-live-dark.webp" alt="The same panel after sending: three lenders Viewed, Santander Sent." loading="lazy"><figcaption><strong>2 · Live</strong>Status per lender.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f1-send-replies-light.webp" alt="Three lenders show Offer and Santander shows Pending." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f1-send-replies-dark.webp" alt="Three lenders show Offer and Santander shows Pending." loading="lazy"><figcaption><strong>3 · Replies</strong>Offers come in.</figcaption></figure>
     </div>
     <div class="grid grid-2">
-      <figure><img src="images/dealer-navigator/f1-scenario.png" alt="Payment scenario open: down payment $5,000, term 72 months, customer's target $500 a month; offers re-priced and marked Under $500." loading="lazy"><figcaption><strong>4 · Adjust</strong>Down payment, term and target payment.</figcaption></figure>
-      <figure><img src="images/dealer-navigator/f1-picked.png" alt="Chase Auto's offer marked Selected." loading="lazy"><figcaption><strong>5 · Pick</strong>One offer selected.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f1-scenario-light.webp" alt="Payment scenario open: down payment $5,000, term 72 months, customer's target $500 a month; offers re-priced and marked Under $500." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f1-scenario-dark.webp" alt="Payment scenario open: down payment $5,000, term 72 months, customer's target $500 a month; offers re-priced and marked Under $500." loading="lazy"><figcaption><strong>4 · Adjust</strong>Down payment, term and target payment.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f1-picked-light.webp" alt="Chase Auto's offer marked Selected." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f1-picked-dark.webp" alt="Chase Auto's offer marked Selected." loading="lazy"><figcaption><strong>5 · Pick</strong>One offer selected.</figcaption></figure>
     </div>
   </section>
 
@@ -328,8 +330,8 @@
       <p>The prequal fields arrive on the lead, marked. The salesperson checks them once, and the application is ready to send.</p>
     </div>
     <div class="grid grid-2">
-      <figure><img src="images/dealer-navigator/f2-prequal.png" alt="Priya Nair's lead with a Prequalified online alert, fields tagged From prequal, and a checklist at 4 of 5." loading="lazy"><figcaption><strong>1 · Imported</strong>7 fields imported, tagged From prequal.</figcaption></figure>
-      <figure><img src="images/dealer-navigator/f2-confirmed.png" alt="The same lead after Review and confirm: every section Confirmed and the checklist at 5 of 5." loading="lazy"><figcaption><strong>2 · Confirmed</strong>Confirmed. Checklist complete, ready to send.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f2-prequal-light.webp" alt="Priya Nair's lead with a Prequalified online alert, fields tagged From prequal, and a checklist at 4 of 5." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f2-prequal-dark.webp" alt="Priya Nair's lead with a Prequalified online alert, fields tagged From prequal, and a checklist at 4 of 5." loading="lazy"><figcaption><strong>1 · Imported</strong>7 fields imported, tagged From prequal.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f2-confirmed-light.webp" alt="The same lead after Review and confirm: every section Confirmed and the checklist at 5 of 5." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f2-confirmed-dark.webp" alt="The same lead after Review and confirm: every section Confirmed and the checklist at 5 of 5." loading="lazy"><figcaption><strong>2 · Confirmed</strong>Confirmed. Checklist complete, ready to send.</figcaption></figure>
     </div>
   </section>
 
@@ -342,10 +344,10 @@
       <p class="pain"><strong>Pain point</strong>Dealers couldn't see how many deals they'd sent each lender, which decides their program status and perks.</p>
       <p>Progress toward the next tier sits on the dashboard and on each lender's page.</p>
     </div>
-    <figure class="media"><img src="images/dealer-navigator/f3-dashboard.png" alt="Dashboard with a Lender programs card: Capital One Silver, 12 more funded to reach Gold; Chase 4 more to Preferred; Ally 21 more to Tier 2." loading="lazy"><figcaption><strong>1 · Dashboard</strong>Lender programs card, right.</figcaption></figure>
+    <figure class="media"><img class="th-light" src="images/dealer-navigator/f3-dashboard-light.webp" alt="Dashboard with a Lender programs card: Capital One Silver, 12 more funded to reach Gold; Chase 4 more to Preferred; Ally 21 more to Tier 2." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f3-dashboard-dark.webp" alt="Dashboard with a Lender programs card: Capital One Silver, 12 more funded to reach Gold; Chase 4 more to Preferred; Ally 21 more to Tier 2." loading="lazy"><figcaption><strong>1 · Dashboard</strong>Lender programs card, right.</figcaption></figure>
     <div class="grid grid-2">
-      <figure><img src="images/dealer-navigator/f3-lenders.png" alt="Lender network table with status, default credit tier, average response, funded this quarter and program progress." loading="lazy"><figcaption><strong>2 · Lenders</strong>Every lender's program in one table.</figcaption></figure>
-      <figure><img src="images/dealer-navigator/f3-drawer.png" alt="Capital One detail drawer: connection, credit tiers, program progress Silver 38 of 50 funded to Gold, and lender rep." loading="lazy"><figcaption><strong>3 · Detail</strong>Lender detail.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f3-lenders-light.webp" alt="Lender network table with status, default credit tier, average response, funded this quarter and program progress." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f3-lenders-dark.webp" alt="Lender network table with status, default credit tier, average response, funded this quarter and program progress." loading="lazy"><figcaption><strong>2 · Lenders</strong>Every lender's program in one table.</figcaption></figure>
+      <figure><img class="th-light" src="images/dealer-navigator/f3-drawer-light.webp" alt="Capital One detail drawer: connection, credit tiers, program progress Silver 38 of 50 funded to Gold, and lender rep." loading="lazy"><img class="th-dark" src="images/dealer-navigator/f3-drawer-dark.webp" alt="Capital One detail drawer: connection, credit tiers, program progress Silver 38 of 50 funded to Gold, and lender rep." loading="lazy"><figcaption><strong>3 · Detail</strong>Lender detail.</figcaption></figure>
     </div>
   </section>
 </div>
@@ -360,8 +362,12 @@
         f.style.aspectRatio='auto'; f.style.height=Math.ceil(h*k)+'px';
       });
     }
+    function themeSync(i){ try { i.contentDocument.documentElement.classList.toggle('dark', document.documentElement.dataset.theme==='dark'); } catch(e){} }
+    new MutationObserver(function(){ document.querySelectorAll('.live-frame iframe').forEach(themeSync); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     document.querySelectorAll('.live-frame iframe').forEach(function(i){
+      themeSync(i);
       i.addEventListener('load', function(){
+        themeSync(i);
         fit();
         try { new ResizeObserver(fit).observe(i.contentDocument.body); } catch(e){}
       });

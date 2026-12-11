@@ -240,3 +240,25 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Image loading: tinted placeholder until each screenshot loads, then fade in */
+(function () {
+  function done(el) { el.classList.add('is-loaded'); }
+  function wire() {
+    document.querySelectorAll('img[width][height]').forEach(function (img) {
+      if (img.complete && img.naturalWidth) return;
+      img.classList.add('lz');
+      img.addEventListener('load', function () { done(img); }, { once: true });
+      img.addEventListener('error', function () { img.classList.remove('lz'); }, { once: true });
+    });
+    document.querySelectorAll('.live-frame iframe').forEach(function (f) {
+      var box = f.closest('.live-frame');
+      var d; try { d = f.contentDocument; } catch (e) {}
+      if (d && d.readyState === 'complete' && d.URL !== 'about:blank') return;
+      box.classList.add('is-loading');
+      f.addEventListener('load', function () { box.classList.remove('is-loading'); }, { once: true });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+  else wire();
+})();

@@ -419,3 +419,13 @@ footer { background: var(--ink); color: #7a85a0; border-top: 1px solid #1f2230; 
   }
   .scroll-nav-btn:last-child { border-right: none; }
 }
+
+/* Image loading: reserve space, tinted placeholder, quick fade-in */
+img[width][height] { max-width: 100%; height: auto; }
+img.lz { background: color-mix(in srgb, var(--ink, #888) 7%, transparent); }
+img.lz.is-loaded { background: none; animation: lz-in .35s ease both; }
+@keyframes lz-in { from { opacity: .35; } to { opacity: 1; } }
+.live-frame.is-loading { background: color-mix(in srgb, var(--ink, #888) 7%, transparent) !important; }
+.live-frame iframe { transition: opacity .35s ease; }
+.live-frame.is-loading iframe { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { img.lz.is-loaded { animation: none; } .live-frame iframe { transition: none; } }
